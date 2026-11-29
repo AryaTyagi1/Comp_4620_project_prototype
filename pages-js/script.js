@@ -688,6 +688,10 @@ quickChips.forEach(chip => {
             quickChips.forEach(c => c.classList.remove('active'));
             chip.classList.add('active');
             activeQuickRec = recType;
+
+            // HCI FIX: Clear the Advanced Filters so they don't stack
+            filterState = { ...DEFAULT_FILTERS };
+            syncFilterUI();
         }
 
         applyFilters();
@@ -770,6 +774,11 @@ function syncFilterUI() {
 function setFilter(key, value) {
     filterState[key] = value;
     syncFilterUI();
+
+    // HCI FIX: Clear Quick Chips when Advanced Filters are used
+    activeQuickRec = null;
+    quickChips.forEach(c => c.classList.remove('active'));
+
     applyFilters();
 }
 
@@ -803,6 +812,11 @@ bookableToggle.addEventListener('change', () => setFilter('bookable', bookableTo
 document.getElementById('filter-reset-btn').addEventListener('click', () => {
     filterState = { ...DEFAULT_FILTERS };
     syncFilterUI();
+    
+    // Clear quick chips on reset too
+    activeQuickRec = null;
+    quickChips.forEach(c => c.classList.remove('active'));
+    
     applyFilters();
 });
 
